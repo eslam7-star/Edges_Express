@@ -2,7 +2,9 @@ const Project = require("../models/Project");
 
 exports.getAllProjects = async (req, res) => {
   const projects = await Project.find();
-  res.render("projects", { projects , title: 'Home' });
+  const user = req.session.user || { role: "guest" };
+  
+  res.render("projects", { projects , user ,title: 'My Projects' });
 };
 
 exports.newForm = (req, res) => {

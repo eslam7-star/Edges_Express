@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<section style="min-height:70vh; display:flex; align-items:center; justify-content:center; background:#f7f7fa;">
+  <form action="/auth/login" method="POST" style="background:#fff; padding:40px 30px; border-radius:12px; box-shadow:0 2px 16px #0001; min-width:320px;">
+    <h2 style="text-align:center; margin-bottom:24px; color:#0a3a5a;">Admin Login</h2>
+    <% if (error) { %>
+      <div style="color:#ff4d4f; margin-bottom:16px; text-align:center;"><%= error %></div>
+    <% } %>
+    <div style="margin-bottom:18px;">
+      <label for="username" style="display:block; margin-bottom:6px;">Username</label>
+      <input type="text" id="username" name="username" required style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+    </div>
+    <div style="margin-bottom:22px;">
+      <label for="password" style="display:block; margin-bottom:6px;">Password</label>
+      <input type="password" id="password" name="password" required style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+    </div>
+    <button type="submit" style="width:100%; background:#0a3a5a; color:#fff; padding:10px; border:none; border-radius:6px; font-size:16px; font-weight:bold;">Login</button>
+  </form>
+</section>
+

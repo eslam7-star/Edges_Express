@@ -73,9 +73,7 @@ footer{
 }
 
 
-#projects{
-    background-color: rgb(164, 175, 238);
-}
+
 
 .p1234 div{
     background-color: beige;
@@ -186,4 +184,22 @@ footer{
 @keyframes moveBg {
   0% { transform: translateY(0) scale(1);}
   100% { transform: translateY(60px) scale(1.2);}
+}
+
+
+.projects-animated-bg {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background: #f7f7fa;
+}
+#projects-bg-canvas {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+#projects {
+  position: relative;
+  z-index: 2;
 }

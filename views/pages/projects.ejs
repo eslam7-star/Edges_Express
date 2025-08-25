@@ -1,8 +1,12 @@
 <%- include('../partials/header') %>
 <%- include('../partials/navbar') %>
 
+<div class="projects-animated-bg">
+  <canvas id="projects-bg-canvas"></canvas>
+</div>
+
 <section id="projects">
-  <h2>Projects</h2>
+  <h2>My Projects</h2>
   <div class="projects-list">
     <% projects.forEach(project => { %>
       <div class="project-card">
@@ -12,13 +16,25 @@
         <% if (project.image) { %>
           <img src="<%= project.image %>" alt="Project image" style="max-width:200px;">
         <% } %>
-        <form action="/projects/delete/<%= project._id %>" method="POST" style="margin-top:10px;">
-          <button type="submit">Delete</button>
-        </form>
+
+        <% if (user && user.role === "admin") { %>
+          <!-- الأدمن بس يقدر يشوف دول -->
+          <div class="admin-controls" style="margin-top:10px;">
+            <a href="/projects/edit/<%= project._id %>">Edit</a>
+            <form action="/projects/delete/<%= project._id %>" method="POST" style="display:inline;">
+              <button type="submit">Delete</button>
+            </form>
+          </div>
+        <% } %>
       </div>
     <% }) %>
   </div>
-  <a href="/projects/add">Add New Project</a>
+
+  <% if (user && user.role === "admin") { %>
+    <!-- زرار Add يبان بس للأدمن -->
+    <a href="/projects/add" class="btn">+ Add New Project</a>
+  <% } %>
 </section>
 
+<script src="/js/projects-bg.js"></script>
 <%- include('../partials/footer') %>

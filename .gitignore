@@ -1,4 +1,46 @@
 .env
 package-lock.json
 package.json
-    
+# Node.js dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# Env files (secrets)
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs
+*.log
+*.log.*
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Coverage / build
+coverage/
+dist/
+build/
+tmp/
+*.out
+
+# MongoDB data (لو عندك local dump)
+*.bak
+*.bson
+*.json
+dump/
+
+# Cache
+.cache/
+*.json    
