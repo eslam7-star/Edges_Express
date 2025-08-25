@@ -1,21 +1,32 @@
 <%- include('../partials/header') %>
 <%- include('../partials/navbar') %>
 
-<section style="min-height:70vh; display:flex; align-items:center; justify-content:center; background:#f7f7fa;">
-  <form action="/auth/login" method="POST" style="background:#fff; padding:40px 30px; border-radius:12px; box-shadow:0 2px 16px #0001; min-width:320px;">
-    <h2 style="text-align:center; margin-bottom:24px; color:#0a3a5a;">Admin Login</h2>
-    <% if (error) { %>
-      <div style="color:#ff4d4f; margin-bottom:16px; text-align:center;"><%= error %></div>
-    <% } %>
-    <div style="margin-bottom:18px;">
-      <label for="username" style="display:block; margin-bottom:6px;">Username</label>
-      <input type="text" id="username" name="username" required style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
-    </div>
-    <div style="margin-bottom:22px;">
-      <label for="password" style="display:block; margin-bottom:6px;">Password</label>
-      <input type="password" id="password" name="password" required style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
-    </div>
-    <button type="submit" style="width:100%; background:#0a3a5a; color:#fff; padding:10px; border:none; border-radius:6px; font-size:16px; font-weight:bold;">Login</button>
-  </form>
-</section>
+<main>
+  <div class="projects-animated-bg">
+    <canvas id="projects-bg-canvas"></canvas>
+  </div>
+  <section style="min-height:80vh; display:flex; align-items:center; justify-content:center; background: transparent; padding: 40px 0;">
+    <form action="/auth/login" method="POST"
+      style="background: rgba(255,255,255,0.7); backdrop-filter: blur(6px); border-radius:18px; box-shadow:0 4px 24px #0002; min-width:340px; max-width:400px; width:100%; padding:40px 30px;">
+      <h2 style="text-align:center; margin-bottom:24px; color:#0a3a5a; font-size:2rem; font-weight:900; letter-spacing:1px;">
+        <i class="fa-solid fa-user-shield" style="color:#ffb703; margin-right:10px;"></i>Admin Login
+      </h2>
+      <% if (error) { %>
+        <div style="color:#ff4d4f; margin-bottom:16px; text-align:center;"><%= error %></div>
+      <% } %>
+      <div style="margin-bottom:18px;">
+        <label for="username" style="display:block; margin-bottom:6px; color:#222; font-weight:600;">Username</label>
+        <input type="text" id="username" name="username" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+      </div>
+      <div style="margin-bottom:22px;">
+        <label for="password" style="display:block; margin-bottom:6px; color:#222; font-weight:600;">Password</label>
+        <input type="password" id="password" name="password" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+      </div>
+      <button type="submit" style="width:100%; background:#0a3a5a; color:#fff; padding:12px; border:none; border-radius:8px; font-size:17px; font-weight:bold; letter-spacing:1px;">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </button>
+    </form>
+  </section>
+</main>
+<script src="/js/projects-bg.js"></script>
 

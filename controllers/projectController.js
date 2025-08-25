@@ -15,7 +15,7 @@ exports.createProject = async (req, res) => {
     await Project.create({
       title,
       description,
-      github,
+      githubLink,
       image,
     });
 
