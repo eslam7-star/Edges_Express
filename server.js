@@ -36,9 +36,23 @@ app.use("/", require("./routes/index"));
 app.use("/projects", require("./routes/projects"));
 app.use("/auth", require("./routes/auth"));
 
-
-
 // Start server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 
+const Admin = require("./models/Admin");
+const bcrypt = require("bcryptjs");
+
+async function createAdmin() {
+  const hashedPassword = await bcrypt.hash("eslam123", 10);
+
+  const admin = new Admin({
+    username: "admin",
+    password: hashedPassword,
+  });
+  
+  await admin.save();
+  console.log("✅ Admin user created");
+}
+
+createAdmin();

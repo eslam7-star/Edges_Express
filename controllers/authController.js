@@ -1,21 +1,24 @@
-const Project = require("../models/Admin");
+const Admin = require("../models/Admin");
+const bcrypt = require("bcryptjs");
+
+
 
 exports.auth = async (req, res) => {
   const { username, password } = req.body;
-  const admin = await Admin.findOne({ username });
+  const admins = await Admin.findOne({ username });
 
-  if (!admin) {
-    return res.render("auth/login", { error: "Invalid credentials" });
+  if (!admins) {
+    return res.render("login", { title : "login" ,error: "Invalid username" });
   }
 
-  const valid = await bcrypt.compare(password, admin.password);
+  const valid = await bcrypt.compare(password, admins.password);
   if (!valid) {
-    return res.render("auth/login", { error: "Invalid credentials" });
+    return res.render("login", { title : "login" , error: "Invalid password"+admins.password });
   }
 
   // login success
-  req.session.user = { id: admin._id, username: admin.username, role: "admin" };
-  res.redirect("/projects");
+   req.session.user = { id: admins._id, username: admins.username, role: "admin" };
+   res.redirect("/projects");
 
 };
 
