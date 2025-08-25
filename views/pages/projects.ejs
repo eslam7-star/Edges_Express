@@ -18,7 +18,6 @@
         <% } %>
 
         <% if (user && user.role === "admin") { %>
-          <!-- الأدمن بس يقدر يشوف دول -->
           <div class="admin-controls" style="margin-top:10px;">
             <a href="/projects/edit/<%= project._id %>">Edit</a>
             <form action="/projects/delete/<%= project._id %>" method="POST" style="display:inline;">
@@ -31,7 +30,6 @@
   </div>
 
   <% if (user && user.role === "admin") { %>
-    <!-- زرار Add يبان بس للأدمن -->
     <a href="/projects/add" class="btn">+ Add New Project</a>
   <% } %>
 </section>

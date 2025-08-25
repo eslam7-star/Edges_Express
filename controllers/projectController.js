@@ -4,29 +4,51 @@ exports.getAllProjects = async (req, res) => {
   const projects = await Project.find();
   const user = req.session.user || { role: "guest" };
   
-  res.render("projects", { projects , user ,title: 'My Projects' });
-};
-
-exports.newForm = (req, res) => {
-  res.render("projectForm", { project: {} });
+  res.render("projects", { projects, user, title: "My Projects" });
 };
 
 exports.createProject = async (req, res) => {
-  await Project.create(req.body);
-  res.redirect("/projects");
-};
+  try {
+    const { title, description, github } = req.body;
+    const image = req.file ? "/images/" + req.file.filename : null;  
 
-exports.editForm = async (req, res) => {
-  const project = await Project.findById(req.params.id);
-  res.render("projectForm", { project });
+    await Project.create({
+      title,
+      description,
+      github,
+      image,
+    });
+
+    res.redirect("/projects");
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error creating project");
+  }
 };
 
 exports.updateProject = async (req, res) => {
-  await Project.findByIdAndUpdate(req.params.id, req.body);
-  res.redirect("/projects");
+  try {
+    const { title, description, github } = req.body;
+    const updateData = { title, description, github };
+
+    if (req.file) {
+      updateData.image = "/images/" + req.file.filename;
+    }
+
+    await Project.findByIdAndUpdate(req.params.id, updateData);
+    res.redirect("/projects");
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error updating project");
+  }
 };
 
 exports.deleteProject = async (req, res) => {
-  await Project.findByIdAndDelete(req.params.id);
-  res.redirect("/projects");
+  try {
+    await Project.findByIdAndDelete(req.params.id);
+    res.redirect("/projects");
+  } catch (err) {
+    console.error(err);
+    res.status(500).send("Error deleting project");
+  }
 };

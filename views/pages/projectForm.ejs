@@ -1,13 +1,30 @@
 <%- include('../partials/header') %>
 <%- include('../partials/navbar') %>
 
-<h2>Add New Project</h2>
-<form action="/projects/add" method="POST">
-  <input type="text" name="title" placeholder="Title" required><br>
-  <textarea name="description" placeholder="Description"></textarea><br>
-  <input type="text" name="github" placeholder="GitHub Link"><br>
-  <input type="text" name="image" placeholder="Image URL"><br>
-  <button type="submit">Add Project</button>
-</form>
+<main>
+  <section style="min-height:70vh; display:flex; align-items:center; justify-content:center; background:#f7f7fa;">
+    <form action="/projects/add" method="POST" enctype="multipart/form-data" style="background:#fff; padding:40px 30px; border-radius:16px; box-shadow:0 2px 16px #0001; min-width:340px; max-width:400px; width:100%;">
+      <h2 style="text-align:center; margin-bottom:24px; color:#0a3a5a;">Add New Project</h2>
+      <div style="margin-bottom:18px;">
+        <label for="title" style="display:block; margin-bottom:6px; color:#222;">Title</label>
+        <input type="text" id="title" name="title" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+      </div>
+      <div style="margin-bottom:18px;">
+        <label for="description" style="display:block; margin-bottom:6px; color:#222;">Description</label>
+        <textarea id="description" name="description" rows="3" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; resize:vertical;"></textarea>
+      </div>
+      <div style="margin-bottom:18px;">
+        <label for="github" style="display:block; margin-bottom:6px; color:#222;">GitHub Link</label>
+        <input type="text" id="github" name="github" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+      </div>
+      <div style="margin-bottom:24px;">
+        <label for="image" style="display:block; margin-bottom:6px; color:#222;">Project Image</label>
+        <input type="file" id="image" name="image" accept="image/*" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+      </div>
+      <button type="submit" style="width:100%; background:#0a3a5a; color:#fff; padding:12px; border:none; border-radius:8px; font-size:17px; font-weight:bold;">Add Project</button>
+    </form>
+  </section>
+</main>
 
-<%- include('../partials/footer') %>
+
+
