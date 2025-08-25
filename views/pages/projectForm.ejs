@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<h2>Add New Project</h2>
+<form action="/projects/add" method="POST">
+  <input type="text" name="title" placeholder="Title" required><br>
+  <textarea name="description" placeholder="Description"></textarea><br>
+  <input type="text" name="github" placeholder="GitHub Link"><br>
+  <input type="text" name="image" placeholder="Image URL"><br>
+  <button type="submit">Add Project</button>
+</form>
+
+<%- include('../partials/footer') %>

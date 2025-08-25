@@ -2,11 +2,11 @@ const Project = require("../models/Project");
 
 exports.getAllProjects = async (req, res) => {
   const projects = await Project.find();
-  res.render("pages/projects", { projects });
+  res.render("projects", { projects , title: 'Home' });
 };
 
 exports.newForm = (req, res) => {
-  res.render("pages/projectForm", { project: {} });
+  res.render("projectForm", { project: {} });
 };
 
 exports.createProject = async (req, res) => {
@@ -16,7 +16,7 @@ exports.createProject = async (req, res) => {
 
 exports.editForm = async (req, res) => {
   const project = await Project.findById(req.params.id);
-  res.render("pages/projectForm", { project });
+  res.render("projectForm", { project });
 };
 
 exports.updateProject = async (req, res) => {

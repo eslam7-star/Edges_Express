@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects-list">
+    <% projects.forEach(project => { %>
+      <div class="project-card">
+        <h3><%= project.title %></h3>
+        <p><%= project.description %></p>
+        <a href="<%= project.github %>" target="_blank">GitHub</a>
+        <% if (project.image) { %>
+          <img src="<%= project.image %>" alt="Project image" style="max-width:200px;">
+        <% } %>
+        <form action="/projects/delete/<%= project._id %>" method="POST" style="margin-top:10px;">
+          <button type="submit">Delete</button>
+        </form>
+      </div>
+    <% }) %>
+  </div>
+  <a href="/projects/add">Add New Project</a>
+</section>
+
+<%- include('../partials/footer') %>
