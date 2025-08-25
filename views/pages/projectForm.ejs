@@ -6,35 +6,53 @@
     <canvas id="projects-bg-canvas"></canvas>
   </div>
   <section style="min-height:80vh; display:flex; align-items:center; justify-content:center; background: transparent; padding: 40px 0;">
-    <form action="/projects/add" method="POST" enctype="multipart/form-data"
+    <form 
+      action="<%= project ? '/projects/update/' + project._id : '/projects/add' %>" 
+      method="POST" 
+      enctype="multipart/form-data"
       style="background: rgba(255,255,255,0.7); backdrop-filter: blur(6px); border-radius:18px; box-shadow:0 4px 24px #0002; min-width:340px; max-width:400px; width:100%; padding:40px 30px;">
+      
       <h2 style="text-align:center; margin-bottom:24px; color:#0a3a5a; font-size:2rem; font-weight:900; letter-spacing:1px;">
-        <i class="fa-solid fa-plus" style="color:#ffb703; margin-right:10px;"></i><%= title %>
+        <i class="fa-solid <%= project ? 'fa-pen-to-square' : 'fa-plus' %>" style="color:#ffb703; margin-right:10px;"></i>
+        <%= project ? "Edit Project" : "Add Project" %>
       </h2>
+      
       <div style="margin-bottom:18px;">
         <label for="title" style="display:block; margin-bottom:6px; color:#222; font-weight:600;">Title</label>
-        <input type="text" id="title" name="title" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+        <input type="text" id="title" name="title" required 
+          value="<%= project ? project.title : '' %>" 
+          style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
       </div>
+      
       <div style="margin-bottom:18px;">
         <label for="description" style="display:block; margin-bottom:6px; color:#222; font-weight:600;">Description</label>
-        <textarea id="description" name="description" rows="3" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; resize:vertical;"></textarea>
+        <textarea id="description" name="description" rows="3" 
+          style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; resize:vertical;"><%= project ? project.description : '' %></textarea>
       </div>
+      
       <div style="margin-bottom:18px;">
         <label for="github" style="display:block; margin-bottom:6px; color:#222; font-weight:600;">GitHub Link</label>
-        <input type="text" id="github" name="github" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+        <input type="text" id="github" name="github" 
+          value="<%= project ? project.github : '' %>" 
+          style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
       </div>
+      
       <div style="margin-bottom:24px;">
         <label for="image" style="display:block; margin-bottom:6px; color:#222; font-weight:600;">Project Image</label>
-        <input type="file" id="image" name="image" accept="image/*" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+        <input type="file" id="image" name="image" accept="image/*" 
+          style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+        <% if (project && project.image) { %>
+          <p>Current: <img src="<%= project.image %>" alt="Project image" style="max-width:100px;"></p>
+        <% } %>
       </div>
+      
       <button type="submit" style="width:100%; background:#0a3a5a; color:#fff; padding:12px; border:none; border-radius:8px; font-size:17px; font-weight:bold; letter-spacing:1px;">
-        <i class="fa-solid fa-paper-plane"></i> <%= title %>
+        <i class="fa-solid <%= project ? 'fa-floppy-disk' : 'fa-paper-plane' %>"></i>
+        <%= project ? "Save Changes" : "Add Project" %>
       </button>
     </form>
   </section>
 </main>
+
 <script src="/js/projects-bg.js"></script>
 <%- include('../partials/footer') %>
-
-
-
